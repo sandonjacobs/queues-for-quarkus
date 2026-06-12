@@ -1,0 +1,28 @@
+mp:
+  messaging:
+    incoming:     
+      words-in:
+        auto:
+          offset:
+            reset: earliest
+        topic: words
+        group:
+          id: words-in-group
+      words-queue:
+        auto:
+          offset:
+            reset: earliest
+        topic: words
+        share-group: true
+        value.deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        group:
+          id: words-queue-group
+    outgoing:
+      words-out:
+        topic: words
+
+quarkus:
+  kafka:
+    devservices:
+      kafka-env-vars:
+        KAFKA_GROUP_COORDINATOR_REBALANCE_PROTOCOLS: classic,consumer,share
