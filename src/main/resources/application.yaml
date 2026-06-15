@@ -1,26 +1,19 @@
 mp:
   messaging:
     incoming:
-      words-in:
+      user-avro-queue:
         auto:
           offset:
             reset: earliest
-        topic: words
-        group:
-          id: words-in-group
-      words-queue:
-        auto:
-          offset:
-            reset: earliest
-        topic: words
+        topic: user-profile-avro
         share-group: true
-        value:
+        key:
           deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value:
+          deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
         group:
-          id: words-queue-group
+          id: user-avro-queue-group
     outgoing:
-      words-out:
-        topic: words
       user-profile-avro-out:
         topic: user-profile-avro
         client-id: user-profile-avro-producer

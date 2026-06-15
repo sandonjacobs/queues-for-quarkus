@@ -77,9 +77,10 @@ public class UserProfileResource {
                             .setLongitude(Float.parseFloat(faker.address().longitude()))
                             .build();
 
+                    final String username = faker.internet().username();
                     return UserProfile.newBuilder()
                             .setId(UUID.randomUUID().toString())
-                            .setUsername(faker.internet().username())
+                            .setUsername(username)
                             .setSignupTimestamp(faker.timeAndDate().past(5 * 365, TimeUnit.DAYS).toEpochMilli())
                             .setIsPremium(faker.bool().bool())
                             .setAccountStatus(statuses[random.nextInt(statuses.length)])
@@ -93,7 +94,7 @@ public class UserProfileResource {
                                     "tier", faker.options().option("free", "basic", "pro")
                             ))
                             .setMiddleName(faker.bool().bool() ? faker.name().firstName() : null)
-                            .setSecondaryEmail(faker.bool().bool() ? faker.internet().emailAddress() : null)
+                            .setSecondaryEmail(faker.bool().bool() ? faker.internet().emailAddress(username) : null)
                             .build();
                 })
                 .toList();
