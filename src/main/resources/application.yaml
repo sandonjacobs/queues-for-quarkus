@@ -24,6 +24,18 @@ mp:
           deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
         group:
           id: user-avro-queue-group
+      user-avro-queue-email:
+        auto:
+          offset:
+            reset: earliest
+        topic: user-profile-avro
+        share-group: true
+        key:
+          deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value:
+          deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+        group:
+          id: user-avro-queue-email-group
     outgoing:
       user-profile-avro-out:
         topic: user-profile-avro
