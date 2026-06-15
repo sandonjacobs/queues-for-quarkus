@@ -41,7 +41,7 @@ public class UserProfileResource {
     @Produces(MediaType.TEXT_PLAIN)
     public String send() {
 
-        generateProfiles(10).forEach(profile -> {
+        generateProfiles(100).forEach(profile -> {
             var id = profile.getId();
             OutgoingKafkaRecordMetadata<String> metadata = OutgoingKafkaRecordMetadata.<String>builder()
                     .withKey(id)

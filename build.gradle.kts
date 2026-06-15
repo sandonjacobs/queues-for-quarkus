@@ -58,4 +58,3 @@ idea {
         generatedSourceDirs.add(quarkusGeneratedAvro.get().asFile)
     }
 }
-

@@ -36,6 +36,20 @@ mp:
           deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
         group:
           id: user-avro-queue-email-group
+      user-avro-queue-sleepy:
+        group:
+          id: user-avro-queue-sleepy-group
+        topic: user-profile-avro
+        share-group: true
+        concurrency: 9
+        auto:
+          offset:
+            reset: earliest
+        key:
+          deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value:
+          deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+        max.poll.records: 3
     outgoing:
       user-profile-avro-out:
         topic: user-profile-avro
@@ -44,6 +58,7 @@ mp:
           serializer: org.apache.kafka.common.serialization.StringSerializer
         value:
           serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+        batch.size: 5
 
 
 quarkus:
@@ -70,7 +85,7 @@ quarkus:
 
     # 3. Console Handler Options
     console:
-      level: INFO
+      level: DEBUG
       # Format symbols: %d=date, %p=level, %c=category, %t=thread, %s=message, %e=exception, %n=newline
       format: "%d{yyyy-MM-day HH:mm:ss,SSS} %-5p [%c{3.}] (%t) %s%e%n"
       color: true
