@@ -1,6 +1,6 @@
 mp:
   messaging:
-    incoming:     
+    incoming:
       words-in:
         auto:
           offset:
@@ -14,15 +14,47 @@ mp:
             reset: earliest
         topic: words
         share-group: true
-        value.deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value:
+          deserializer: org.apache.kafka.common.serialization.StringDeserializer
         group:
           id: words-queue-group
     outgoing:
       words-out:
         topic: words
+      user-profile-avro-out:
+        topic: user-profile-avro
+        client-id: user-profile-avro-producer
+        key:
+          serializer: org.apache.kafka.common.serialization.StringSerializer
+        value:
+          serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+
 
 quarkus:
+  avro:
+    string-type: String
   kafka:
     devservices:
       kafka-env-vars:
         KAFKA_GROUP_COORDINATOR_REBALANCE_PROTOCOLS: classic,consumer,share
+  log:
+    # 1. Global Root Logger Configuration
+    level: INFO
+
+    # 2. Specific Logger Categories (Packages / Classes)
+    category:
+      # Specific level for your application package
+      "dev.sandonjacobs":
+        level: DEBUG
+      # Specific level for framework/library logs (e.g., Hibernate, Quarkus)
+      "org.apache.kafka":
+        level: WARN
+      "io.quarkus":
+        level: INFO
+
+    # 3. Console Handler Options
+    console:
+      level: INFO
+      # Format symbols: %d=date, %p=level, %c=category, %t=thread, %s=message, %e=exception, %n=newline
+      format: "%d{yyyy-MM-day HH:mm:ss,SSS} %-5p [%c{3.}] (%t) %s%e%n"
+      color: true
