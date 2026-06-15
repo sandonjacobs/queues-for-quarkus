@@ -1,6 +1,17 @@
 mp:
   messaging:
     incoming:
+      user-avro:
+        auto:
+          offset:
+            reset: earliest
+        topic: user-profile-avro
+        key:
+          deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value:
+          deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+        group:
+          id: user-avro-group
       user-avro-queue:
         auto:
           offset:
