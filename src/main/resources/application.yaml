@@ -68,6 +68,12 @@ quarkus:
     devservices:
       kafka-env-vars:
         KAFKA_GROUP_COORDINATOR_REBALANCE_PROTOCOLS: classic,consumer,share
+        # Acquisition lock duration must outlast worst-case processing time.
+        # Default is 30s; with sleeps up to 10s and a queue of messages this
+        # is too short because RENEW acks are only sent to the broker during
+        # poll(), and the poll loop pauses when worker threads are all busy.
+        KAFKA_GROUP_SHARE_RECORD_LOCK_DURATION_MS: "120000"
+        KAFKA_GROUP_SHARE_MAX_RECORD_LOCK_DURATION_MS: "300000"
   log:
     # 1. Global Root Logger Configuration
     level: INFO
