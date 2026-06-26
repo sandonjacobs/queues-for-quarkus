@@ -43,7 +43,7 @@ tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
 }
 
-val quarkusGeneratedAvro = layout.buildDirectory.dir("classes/java/quarkus-generated-sources/avdl")
+val quarkusGeneratedAvro = layout.buildDirectory.dir("classes/java/quarkus-generated-sources/avsc")
 
 sourceSets {
     main {

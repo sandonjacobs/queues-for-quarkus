@@ -21,3 +21,24 @@ resource "confluent_kafka_topic" "user-profile-avro" {
     prevent_destroy = false
   }
 }
+
+resource "confluent_schema" "user-profile-avro-schema" {
+
+  schema_registry_cluster {
+    id = data.confluent_schema_registry_cluster.advanced.id
+  }
+
+  rest_endpoint = data.confluent_schema_registry_cluster.advanced.rest_endpoint
+  subject_name = "${confluent_kafka_topic.user-profile-avro.topic_name}-value"
+  format = "AVRO"
+  schema = file("../src/main/avro/UserProfile.avsc")
+
+  credentials {
+    key    = confluent_api_key.env-manager-schema-registry-api-key.id
+    secret = confluent_api_key.env-manager-schema-registry-api-key.secret
+  }
+
+  lifecycle {
+    prevent_destroy = false
+  }
+}

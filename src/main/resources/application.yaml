@@ -41,6 +41,7 @@ mp:
           id: user-avro-queue-sleepy-group
         topic: user-profile-avro
         share-group: true
+        share-group.unprocessed-record-max-age.ms: 0
         concurrency: 9
         auto:
           offset:

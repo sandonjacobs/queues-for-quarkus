@@ -1,0 +1,70 @@
+{
+  "type": "record",
+  "name": "UserProfile",
+  "namespace": "dev.sandonjacobs.model",
+  "fields": [
+    {"name": "id", "type": "string"},
+    {"name": "username", "type": "string"},
+    {"name": "signupTimestamp", "type": "long"},
+    {"name": "isPremium", "type": "boolean", "default": false},
+    {
+      "name": "accountStatus",
+      "type": {
+        "type": "enum",
+        "namespace": "dev.sandonjacobs.model",
+        "name": "UserStatus",
+        "symbols": ["ACTIVE", "SUSPENDED", "PENDING"],
+        "default": "PENDING"
+      }
+    },
+    {
+      "name": "fingerprint",
+      "type": {
+        "type": "fixed",
+        "namespace": "dev.sandonjacobs.model",
+        "name": "MD5",
+        "size": 16
+      }
+    },
+    {
+      "name": "dateOfBirth",
+      "type": {"type": "int", "logicalType": "date"}
+    },
+    {
+      "name": "lastLoginTime",
+      "type": {"type": "long", "logicalType": "timestamp-millis"}
+    },
+    {
+      "name": "primaryLocation",
+      "type": {
+        "type": "record",
+        "namespace": "dev.sandonjacobs.model",
+        "name": "Location",
+        "fields": [
+          {"name": "city", "type": "string"},
+          {"name": "country", "type": "string"},
+          {"name": "latitude", "type": "float"},
+          {"name": "longitude", "type": "float"}
+        ]
+      }
+    },
+    {
+      "name": "roles",
+      "type": {"type": "array", "items": "string", "default": []}
+    },
+    {
+      "name": "metadata",
+      "type": {"type": "map", "values": "string", "default": {}}
+    },
+    {
+      "name": "middleName",
+      "type": ["null", "string"],
+      "default": null
+    },
+    {
+      "name": "secondaryEmail",
+      "type": ["null", "string"],
+      "default": null
+    }
+  ]
+}
