@@ -6,7 +6,7 @@ resource "confluent_kafka_topic" "user-profile-avro" {
   rest_endpoint = confluent_kafka_cluster.kafka_cluster.rest_endpoint
 
   topic_name = "user-profile-avro"
-  partitions_count = 3
+  partitions_count = 1
   config = {
     "cleanup.policy" = "delete"
     "retention.ms" = 604800000

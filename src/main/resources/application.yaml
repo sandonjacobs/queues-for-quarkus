@@ -41,8 +41,7 @@ mp:
           id: user-avro-queue-sleepy-group
         topic: user-profile-avro
         share-group: true
-        share-group.unprocessed-record-max-age.ms: 0
-        concurrency: 9
+        concurrency: 3
         auto:
           offset:
             reset: earliest
@@ -100,6 +99,11 @@ quarkus:
 "%confluent-cloud":
   mp:
     messaging:
+      incoming:
+        user-avro-queue-sleepy:
+          # Limit to 1 record per poll on CC. The renewal timer is disabled via
+          # application.properties (share-group.unprocessed-record-max-age.ms=0).
+          max.poll.records: 1
       connector:
         smallrye-kafka:
           bootstrap:
