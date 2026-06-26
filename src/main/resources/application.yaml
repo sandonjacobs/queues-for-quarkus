@@ -96,3 +96,33 @@ quarkus:
       # Format symbols: %d=date, %p=level, %c=category, %t=thread, %s=message, %e=exception, %n=newline
       format: "%d{yyyy-MM-day HH:mm:ss,SSS} %-5p [%c{3.}] (%t) %s%e%n"
       color: true
+
+"%confluent-cloud":
+  mp:
+    messaging:
+      connector:
+        smallrye-kafka:
+          bootstrap:
+            servers: ${CC_BROKER}
+          security:
+            protocol: SASL_SSL
+          sasl:
+            mechanism: PLAIN
+            jaas:
+              config: org.apache.kafka.common.security.plain.PlainLoginModule required username="${KAFKA_KEY_ID}" password="${KAFKA_KEY_SECRET}";
+          schema:
+            registry:
+              url: ${CC_SCHEMA_REGISTRY_URL}
+          basic:
+            auth:
+              credentials:
+                source: USER_INFO
+              user:
+                info: ${SCHEMA_REGISTRY_KEY_ID}:${SCHEMA_REGISTRY_KEY_SECRET}
+          specific:
+            avro:
+              reader: true
+  quarkus:
+    kafka:
+      devservices:
+        enabled: false
