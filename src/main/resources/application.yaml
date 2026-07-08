@@ -24,32 +24,19 @@ mp:
           deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
         group:
           id: user-avro-queue-group
-      user-avro-queue-email:
+      user-avro-queue-explicit:
         auto:
           offset:
             reset: earliest
-        topic: user-profile-avro
-        share-group: true
-        key:
-          deserializer: org.apache.kafka.common.serialization.StringDeserializer
-        value:
-          deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
-        group:
-          id: user-avro-queue-email-group
-      user-avro-queue-sleepy:
-        group:
-          id: user-avro-queue-sleepy-group
         topic: user-profile-avro
         share-group: true
         concurrency: 3
-        auto:
-          offset:
-            reset: earliest
         key:
           deserializer: org.apache.kafka.common.serialization.StringDeserializer
         value:
           deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
-        max.poll.records: 3
+        group:
+          id: user-avro-queue-explicit-group
     outgoing:
       user-profile-avro-out:
         topic: user-profile-avro
@@ -62,11 +49,12 @@ mp:
 
 
 quarkus:
-  avro:
-    string-type: String
+  apicurio-registry:
+    devservices:
+      enabled: true
   kafka:
     devservices:
-      kafka-env-vars:
+      container-env:
         KAFKA_GROUP_COORDINATOR_REBALANCE_PROTOCOLS: classic,consumer,share
         # Acquisition lock duration must outlast worst-case processing time.
         # Default is 30s; with sleeps up to 10s and a queue of messages this
@@ -99,11 +87,6 @@ quarkus:
 "%confluent-cloud":
   mp:
     messaging:
-      incoming:
-        user-avro-queue-sleepy:
-          # Limit to 1 record per poll on CC. The renewal timer is disabled via
-          # application.properties (share-group.unprocessed-record-max-age.ms=0).
-          max.poll.records: 1
       connector:
         smallrye-kafka:
           bootstrap:
@@ -127,6 +110,9 @@ quarkus:
             avro:
               reader: true
   quarkus:
+    apicurio-registry:
+      devservices:
+        enabled: false
     kafka:
       devservices:
         enabled: false
