@@ -1,3 +1,5 @@
+import java.io.File
+
 plugins {
     java
     id("io.quarkus")
@@ -58,3 +60,30 @@ idea {
         generatedSourceDirs.add(quarkusGeneratedAvro.get().asFile)
     }
 }
+
+
+fun loadDotEnv(): Map<String, String> {
+    val envVars = mutableMapOf<String, String>()
+    val envFile = File("${projectDir}/.env")
+    if (envFile.exists()) {
+        envFile.forEachLine { line ->
+            val trimmed = line.trim()
+            if (trimmed.isNotEmpty() && !trimmed.startsWith("#") && trimmed.contains("=")) {
+                val parts = trimmed.split("=", limit = 2)
+                val key = parts[0].trim()
+                val value = parts[1].trim().removeSurrounding("\"")
+                envVars[key] = value
+            }
+        }
+    }
+    return envVars
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    loadDotEnv().forEach { (k, v) -> System.setProperty(k, v) }
+}
+
+tasks.quarkusDev {
+    environmentVariables.set(loadDotEnv())
+}
+
